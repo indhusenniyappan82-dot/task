@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Flipkart Login Clone</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+*{
+  box-sizing:border-box;
+  font-family: 'Roboto', Arial, Helvetica, sans-serif;
+}
+
+body{
+  margin:0;
+  background:#f6f7fb;
+  -webkit-font-smoothing:antialiased;
+}
+
+/* Top Bar */
+.header{
+  background:#2874f0;
+  color:#fff;
+  padding:18px 20px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  position:relative;
+}
+
+.header .close{
+  position:absolute;
+  left:14px;
+  top:10px;
+  font-size:22px;
+  color:rgba(255,255,255,0.95);
+  background:transparent;
+  border:none;
+  cursor:pointer;
+  line-height:1;
+}
+
+.header .logo-wrap{
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+
+.header svg.logo{ /* white 'f' mark on blue */
+  width:36px;
+  height:36px;
+  background:#2874f0;
+  border-radius:6px;
+}
+
+.header .logo-text{
+  display:none; /* hidden, keep svg mark only to mimic screenshot */
+  width:90px;
+  height:auto;
+}
+
+/* Card */
+.card{
+  background:#fff;
+  border-top-left-radius:18px;
+  border-top-right-radius:18px;
+  padding:26px 20px 140px; /* extra bottom padding so content doesn't hide behind footer */
+  min-height:78vh;
+  box-shadow: 0 -2px 6px rgba(0,0,0,0.04);
+}
+
+/* Text */
+h2{
+  margin:0 0 8px;
+  font-size:20px;
+  font-weight:600;
+}
+
+.subtitle{
+  color:#6b6b6b;
+  margin-bottom:22px;
+}
+
+/* Input */
+label.input-box{
+  display:flex;
+  align-items:center;
+  border:2px solid #2874f0;
+  border-radius:10px;
+  padding:10px 12px;
+  gap:10px;
+}
+
+.country-select{
+  background:transparent;
+  border:none;
+  color:#08306e;
+  font-weight:500;
+  font-size:16px;
+  display:flex;
+  align-items:center;
+  gap:6px;
+  padding:0;
+  cursor:pointer;
+}
+
+.country-select .caret{
+  font-size:12px;
+  opacity:0.8;
+}
+
+label.input-box input{
+  border:none;
+  outline:none;
+  font-size:16px;
+  width:100%;
+  color:#222;
+}
+
+label.input-box input::placeholder{
+  color:#9aa0a6;
+}
+
+/* Email link */
+.email-link{
+  color:#2874f0;
+  font-weight:600;
+  margin-top:16px;
+  display:block;
+  text-align:right;
+  text-decoration:none;
+}
+
+/* Terms */
+.terms{
+  font-size:13px;
+  color:#7a7a7a;
+  margin-top:28px;
+  line-height:1.5;
+}
+
+.terms a{
+  color:#2874f0;
+  text-decoration:none;
+}
+
+/* Footer Button */
+.footer{
+  position:fixed;
+  bottom:0;
+  left:0;
+  right:0;
+  width:100%;
+  background:linear-gradient(#fff,#fff);
+  padding:18px 16px; /* safe spacing */
+  box-shadow: 0 -6px 20px rgba(0,0,0,0.04);
+}
+
+button#continueBtn{
+  width:100%;
+  padding:14px;
+  background:#cccccc;
+  border:none;
+  color:#fff;
+  font-size:16px;
+  border-radius:6px;
+}
+
+button#continueBtn:disabled{
+  cursor:default;
+  opacity:0.95;
+}
+
+button#continueBtn.active{
+  background:#fb641b;
+  box-shadow: 0 6px 12px rgba(251,100,27,0.18);
+  cursor:pointer;
+}
+
+/* small screens */
+@media (max-width:420px){
+  .card{ padding:22px 14px 160px; }
+  .subtitle{ font-size:15px; }
+  label.input-box{ border-radius:8px; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- Header -->
+<div class="header">
+  <div class="close">✕</div>
+  <img src="C:\Users\Admin\flipkart\assets\image.jpeg" alt="Flipkart" class="logo">
+</div>
+
+<!-- Card -->
+<div class="card">
+  <h2>Log in for the best experience</h2>
+  <div class="subtitle">Enter your phone number to continue</div>
+
+  <label class="input-box" for="phone">
+    <button class="country-select" aria-haspopup="listbox">+91 <span class="caret">▾</span></button>
+    <input type="tel" id="phone" inputmode="numeric" pattern="[0-9]*" placeholder="Phone Number" maxlength="10" aria-label="Phone number">
+  </label>
+
+  <a href="#" class="email-link">Use Email-ID</a>
+
+  <div class="terms">
+    By continuing, you confirm that you are above 18 years of age, and you agree to
+    Flipkart's <a href="#">Terms of Use</a> and
+    <a href="#">Privacy Policy</a>
+  </div>
+</div>
+
+<!-- Footer Button -->
+<div class="footer">
+  <button id="continueBtn" disabled>Continue</button>
+</div>
+
+<script>
+const phoneInput = document.getElementById('phone');
+const btn = document.getElementById('continueBtn');
+
+// allow only digits
+phoneInput.addEventListener('input', (e) => {
+  const digits = e.target.value.replace(/\D/g, '');
+  if (digits !== e.target.value) e.target.value = digits;
+
+  if (digits.length === 10) {
+    btn.disabled = false;
+    btn.classList.add('active');
+  } else {
+    btn.disabled = true;
+    btn.classList.remove('active');
+  }
+});
+
+// prevent non-digit keys
+phoneInput.addEventListener('keydown', (e) => {
+  if (e.key.length === 1 && /\D/.test(e.key)) {
+    e.preventDefault();
+  }
+});
+
+// simulate submit
+btn.addEventListener('click', () => {
+  if (!btn.disabled) {
+    alert('Continuing with: ' + phoneInput.value);
+  }
+});
+</script>
+
+</body>
+</html>
